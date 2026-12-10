@@ -12,7 +12,7 @@ Este repositório guarda **o que vai para o ambiente da empresa** do app *SOC Re
 
 ## Como usar
 
-Para levar à empresa, use o `.zip` gerado no `kiro-inicio` (`work/kit-soc-response-<data>.zip`, que também traz o vídeo de demonstração) ou esta pasta `kit/`. Comece por [kit/README.md](kit/README.md), que traz a ordem de leitura e o SHA-256 do pacote e dos scripts do agente.
+Para levar à empresa, use o `.zip` gerado no `kiro-inicio` (`work/kit-soc-response-<data>.zip`, que também traz os vídeos: o resumo e o uso real na tela do Splunk, `soc-response-uso-splunk.mp4`, 78 s) ou esta pasta `kit/`. Comece por [kit/README.md](kit/README.md), que traz a ordem de leitura e o SHA-256 do pacote e dos scripts do agente.
 
 Para atualizar este repositório depois de uma mudança no laboratório (na pasta do `kiro-inicio`):
 

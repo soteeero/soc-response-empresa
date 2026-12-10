@@ -9,7 +9,7 @@ Gerado em 2026-12-09 a partir do projeto de homologação (laboratório). Conté
 3. [Manual do app](produto/soc_response_defender/app/soc_response_defender/README.pt-BR.md)
 4. [README do agente](produto/soc_response_defender/agent/README.md)
 5. [Roadmap](docs/roadmap-ambiente-real.md)
-6. Apresentação: pasta `apresentacao/` (soc-response-demo.mp4, soc-response-apresentacao.pdf).
+6. Apresentação: pasta `apresentacao/` (soc-response-demo.mp4, soc-response-uso-splunk.mp4, soc-response-apresentacao.pdf).
 
 ## Conteúdo
 
@@ -26,10 +26,11 @@ Gerado em 2026-12-09 a partir do projeto de homologação (laboratório). Conté
 
 | Arquivo | SHA-256 |
 |---|---|
-| `pacote/soc_response_defender-1.0.0.tgz` | `2d015984ebeac9cff5a00b4a789cb0fc31a64ba9b810da4b0f14f18c87f9d07c` |
+| `pacote/soc_response_defender-1.0.0.tgz` | `0f2b68ced9fec03883659ecd5af9fd58b96459e1246141b6fdef14111c8f20f5` |
 | `produto/soc_response_defender/agent/ApprovedResponseAgent.ps1` | `5b7034e22d53b1580f8dbafe91ad16ad1d2029445ae0a5e5922d9038bc2e75fd` |
 | `produto/soc_response_defender/agent/Prepare-IdentityAgent.ps1` | `afceba874a5ee0e76f44fd57ff7cb3880bfb9cf9fa24d06cc7bc53b8e2498ff7` |
 | `apresentacao/soc-response-demo.mp4` | `eb10dde84c4c65c11f0c5052115bbcae5373ee7dbe0a35356a79e45972f2fc4c` |
+| `apresentacao/soc-response-uso-splunk.mp4` | `417a6e3220650c409e5ea570407be7cf4219332028be61e38bf15e835da1c1da` |
 | `apresentacao/soc-response-apresentacao.pdf` | `f3a4a80f4b94f52e8c27992817e88a803cce14a93e5836943025b48dbeb3bc26` |
 
 ## O que não está aqui
