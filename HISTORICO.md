@@ -2,6 +2,12 @@
 
 Uma entrada por versão do kit trazida do projeto de homologação, a mais recente no topo.
 
+## 2026-12-09 — Claude — slides no kit
+
+- **Origem:** `kiro-inicio`, commit `88c8a1a`.
+- **Mudou:** o kit traz a apresentação para os arquitetos em PDF (`kit/apresentacao/`, 16 páginas). O `.zip` passou a se chamar `kit-soc-response-<data>.zip` e traz também o vídeo de demonstração (68 s, fora do Git). O app e o agente não mudaram.
+- **Testado:** o script do kit conferiu os links e não achou segredos.
+
 ## 2026-12-09 — Claude — primeira versão do kit
 
 - **Origem:** `kiro-inicio`, commit `aa3a7ef` (o mesmo conteúdo do `51072b6`, mais o script `scripts/gerar-kit-empresa.py`).
