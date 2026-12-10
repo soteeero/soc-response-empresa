@@ -2,6 +2,10 @@
 
 Uma entrada por versão do kit trazida do projeto de homologação, a mais recente no topo.
 
+## 2026-12-09 — Claude — vídeos no repositório
+
+- **Mudou:** pedido do usuário: os dois vídeos de demonstração (`soc-response-demo.mp4` e `soc-response-uso-splunk.mp4`) passam a ficar também no Git, em `videos/`. Conferidos antes: só dados do laboratório, sem e-mail da licença nem dado corporativo.
+
 ## 2026-12-09 — Claude — vídeo de uso real no Splunk
 
 - **Mudou:** o `.zip` do kit traz também `soc-response-uso-splunk.mp4` (78 s), gravado na tela do Splunk ES do laboratório. O pacote foi gerado de novo (mesmo código; muda só o hash do `.tgz`, registrado no `kit/README.md`).

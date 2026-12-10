@@ -32,6 +32,7 @@ Depois, aqui: conferir o `git diff`, registrar no `HISTORICO.md`, commit e push.
 | `kit/produto/splunkbase/` | Texto da página do Splunkbase (publicação não decidida) |
 | `kit/docs/` | Documento técnico, guia de implantação na empresa, roadmap, perguntas para os arquitetos, prompt das detecções de borda |
 | `kit/apresentacao/` | Slides em PDF para os arquitetos (16 páginas) |
+| `videos/` | Vídeos de demonstração: `soc-response-demo.mp4` (resumo em telas) e `soc-response-uso-splunk.mp4` (uso real na tela do Splunk do laboratório) |
 | `kit/splunk/` | Modelos de response templates e de detecções de identidade, com os scripts que os aplicam. Usam nomes e índices do laboratório: ajustar antes |
 | `AGENTS.md`, `CLAUDE.md` | Instruções para os agentes (Claude, Codex, Kiro) |
 | `HISTORICO.md` | Registro de cada versão do kit trazida para cá |
@@ -42,7 +43,7 @@ Os do app e do agente: Splunk Enterprise 9.1+ com ES 8.x e KV Store; Windows Pow
 
 ## Fora do Git
 
-Nada de senha, token, chave ou dado corporativo, nunca, nem neste repositório privado: as credenciais dos agentes são criadas na empresa e digitadas na hora. O vídeo de demonstração (só no `.zip` e na pasta de vídeos do PC, `kiro-demos`) e o `IDEIAS.md` (se existir) ficam só no PC.
+Nada de senha, token, chave ou dado corporativo, nunca, nem neste repositório privado: as credenciais dos agentes são criadas na empresa e digitadas na hora. Os dois vídeos curtos de demonstração ficam em `videos/` (exceção no `.gitignore` só para essa pasta); outros vídeos e o `IDEIAS.md` (se existir) ficam só no PC.
 
 ## GitHub
 
