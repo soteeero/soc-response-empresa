@@ -1,0 +1,24 @@
+<form class="form-horizontal form-complex">
+    <div class="control-group">
+        <label class="control-label" for="approved_response_restore_file_file_path">File</label>
+        <div class="controls">
+            <input type="text" name="action.approved_response_restore_file.param.file_path" id="approved_response_restore_file_file_path" placeholder="C:\Users\user\Downloads\file.txt" />
+            <span class="help-block">Original full path. Empty: the file_path field of the finding.</span>
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label" for="approved_response_restore_file_agent">Agent</label>
+        <div class="controls">
+            <input type="text" name="action.approved_response_restore_file.param.agent" id="approved_response_restore_file_agent" placeholder="" />
+            <span class="help-block">Host name of the endpoint. Empty: the dest field of the finding.</span>
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label" for="approved_response_restore_file_investigation">Investigation (optional)</label>
+        <div class="controls">
+            <input type="text" name="action.approved_response_restore_file.param.investigation" id="approved_response_restore_file_investigation" placeholder="ES-00020" />
+            <span class="help-block">Investigation ID that also gets the result note, when the finding is not linked to one.</span>
+        </div>
+    </div>
+    <p class="help-block">Running this action is the approval: your Splunk user is recorded as the approver.</p>
+</form>

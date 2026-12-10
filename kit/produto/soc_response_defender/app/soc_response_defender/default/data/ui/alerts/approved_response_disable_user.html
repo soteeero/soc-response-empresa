@@ -1,0 +1,24 @@
+<form class="form-horizontal form-complex">
+    <div class="control-group">
+        <label class="control-label" for="approved_response_disable_user_user">User</label>
+        <div class="controls">
+            <input type="text" name="action.approved_response_disable_user.param.user" id="approved_response_disable_user_user" placeholder="jdoe" />
+            <span class="help-block">Account name (sAMAccountName). Empty: the user field of the finding.</span>
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label" for="approved_response_disable_user_agent">Agent (optional)</label>
+        <div class="controls">
+            <input type="text" name="action.approved_response_disable_user.param.agent" id="approved_response_disable_user_agent" placeholder="" />
+            <span class="help-block">Host name of the identity agent. Empty: identity_agent from the app configuration.</span>
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label" for="approved_response_disable_user_investigation">Investigation (optional)</label>
+        <div class="controls">
+            <input type="text" name="action.approved_response_disable_user.param.investigation" id="approved_response_disable_user_investigation" placeholder="ES-00020" />
+            <span class="help-block">Investigation ID that also gets the result note, when the finding is not linked to one.</span>
+        </div>
+    </div>
+    <p class="help-block">Running this action is the approval: your Splunk user is recorded as the approver.</p>
+</form>

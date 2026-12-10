@@ -1,0 +1,40 @@
+<dashboard version="1.1" script="configuration.js" stylesheet="configuration.css" hideEdit="true">
+  <label>Configuration</label>
+  <description>Settings used by the adaptive response actions. Only admins can save.</description>
+  <row>
+    <panel>
+      <html>
+        <div id="ar-config" class="ar-config">
+          <p class="ar-status" id="ar-status">Loading...</p>
+          <form id="ar-form" autocomplete="off">
+            <div class="ar-field">
+              <label for="ar-index">Mailbox index</label>
+              <input type="text" id="ar-index" name="index" maxlength="80"/>
+              <span class="ar-help">Index with the approved requests and the agent results. It must exist, and each agent must use the same name.</span>
+            </div>
+            <div class="ar-field">
+              <label for="ar-identity_agent">Identity agent host</label>
+              <input type="text" id="ar-identity_agent" name="identity_agent" maxlength="63"/>
+              <span class="ar-help">Host name where the agent for the Active Directory actions runs (management server with RSAT or domain controller).</span>
+            </div>
+            <div class="ar-field">
+              <label for="ar-wait_seconds">Wait for the agent (seconds)</label>
+              <input type="number" id="ar-wait_seconds" name="wait_seconds" min="0" max="600"/>
+              <span class="ar-help">How long the action waits for the result before adding a "waiting" note. The agent polls every minute.</span>
+            </div>
+            <div class="ar-field">
+              <label for="ar-file_path_regex">Allowed file paths (regular expression)</label>
+              <input type="text" id="ar-file_path_regex" name="file_path_regex" class="ar-wide"/>
+              <span class="ar-help">Files that the quarantine and restore actions accept. The agent checks its own allow list again.</span>
+            </div>
+            <div class="ar-field">
+              <label for="ar-investigation_regex">Investigation ID format (regular expression)</label>
+              <input type="text" id="ar-investigation_regex" name="investigation_regex" class="ar-wide"/>
+            </div>
+            <button type="submit" class="btn btn-primary" id="ar-save">Save</button>
+          </form>
+        </div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

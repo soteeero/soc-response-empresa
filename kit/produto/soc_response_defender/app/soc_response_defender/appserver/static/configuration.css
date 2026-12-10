@@ -1,0 +1,8 @@
+.ar-config { max-width: 760px; }
+.ar-field { margin-bottom: 16px; }
+.ar-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.ar-field input { width: 320px; max-width: 100%; }
+.ar-field input.ar-wide { width: 100%; font-family: monospace; }
+.ar-help { display: block; font-size: 12px; opacity: 0.75; margin-top: 2px; }
+.ar-status { margin-bottom: 16px; }
+.ar-status.ar-error { color: #d6563c; font-weight: 600; }

@@ -1,0 +1,17 @@
+# Everyone can see the actions and the dashboards; only admins change the app configuration.
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system
+
+[views]
+export = none
+
+[approved_response]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system
+
+# The request queue: only approvers write (this is what makes the approval mandatory);
+# the agents only read. Users without these roles cannot even see the collection.
+[collections/approved_response_requests]
+access = read : [ admin, sc_admin, approved_response_analyst, approved_response_agent ], write : [ admin, sc_admin, approved_response_analyst ]
+export = none

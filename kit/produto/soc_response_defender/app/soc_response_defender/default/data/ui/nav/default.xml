@@ -1,0 +1,5 @@
+<nav search_view="search">
+  <view name="audit" default="true" />
+  <view name="configuration" />
+  <view name="search" />
+</nav>

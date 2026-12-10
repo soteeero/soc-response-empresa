@@ -1,0 +1,98 @@
+<form version="1.1">
+  <label>Response audit</label>
+  <description>Who approved each response action in Splunk, what the agent executed on each host, and what Active Directory itself recorded (events 4722 and 4725).</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time">
+      <label>Time range</label>
+      <default><earliest>-7d@d</earliest><latest>now</latest></default>
+    </input>
+    <input type="dropdown" token="action">
+      <label>Action</label>
+      <choice value="*">All</choice>
+      <choice value="disable_user">disable user</choice>
+      <choice value="enable_user">enable user</choice>
+      <choice value="quarantine_file">quarantine file</choice>
+      <choice value="restore_file">restore file</choice>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <search id="base">
+    <query>`approved_response_index` sourcetype="approved_response:*"
+| eval kind=replace(sourcetype,"approved_response:","")
+| stats min(eval(if(kind="request",_time,null()))) as requested_at
+        max(eval(if(kind="result",_time,null()))) as result_at
+        values(eval(if(kind="request",action,null()))) as action
+        values(eval(if(kind="request",target,null()))) as target
+        values(eval(if(kind="request",agent,null()))) as agent
+        values(eval(if(kind="request",approved_by,null()))) as approved_by
+        values(eval(if(kind="request",approved_by_name,null()))) as approved_by_name
+        values(eval(if(kind="request",coalesce(origin,source),null()))) as origin
+        values(eval(if(kind="request",alert_id,null()))) as alert
+        values(eval(if(kind="request",warning,null()))) as warning
+        values(eval(if(kind="result",status,null()))) as status
+        values(eval(if(kind="result",detail,null()))) as detail
+        values(eval(if(kind="result",account,null()))) as executed_as
+        count(eval(kind="note")) as note_marks
+        by request_id
+| where isnotnull(requested_at)
+| search action="$action$"
+| eval status=coalesce(status,"waiting for agent")
+| eval seconds=round(result_at-requested_at), notes=if(note_marks&gt;0,"finding and investigation","finding only or none")
+| eval order=requested_at, requested_at=strftime(requested_at,"%Y-%m-%d %H:%M:%S")
+| fields order requested_at request_id action target agent approved_by approved_by_name origin alert warning status detail executed_as seconds notes</query>
+    <earliest>$time.earliest$</earliest>
+    <latest>$time.latest$</latest>
+  </search>
+  <row>
+    <panel>
+      <title>Actions by status</title>
+      <chart>
+        <search base="base"><query>stats count by status</query></search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Who approved (Splunk user)</title>
+      <table>
+        <search base="base"><query>stats count as actions values(action) as kinds latest(requested_at) as last by approved_by | sort - actions</query></search>
+      </table>
+    </panel>
+    <panel>
+      <title>Actions by agent and executing account</title>
+      <table>
+        <search base="base"><query>stats count as actions by agent executed_as | sort - actions</query></search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>All actions (request to result)</title>
+      <table>
+        <search base="base"><query>sort 0 - order | table requested_at request_id action target agent approved_by origin alert status detail executed_as seconds notes warning</query></search>
+        <option name="count">20</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Target different from the finding (warning in the note)</title>
+      <table>
+        <search base="base"><query>where isnotnull(warning) AND warning!="" | table requested_at approved_by action target alert warning</query></search>
+      </table>
+    </panel>
+    <panel>
+      <title>Confirmation from Active Directory: accounts enabled (4722) and disabled (4725)</title>
+      <table>
+        <search>
+          <query>`approved_response_ad_events`
+| rex "&lt;EventID&gt;(?&lt;EventCode&gt;\d+)&lt;" | rex "&lt;Data Name='TargetUserName'&gt;(?&lt;TargetUserName&gt;[^&lt;]+)&lt;" | rex "&lt;Data Name='SubjectUserName'&gt;(?&lt;SubjectUserName&gt;[^&lt;]+)&lt;"
+| eval event=if(EventCode="4722","account enabled","account disabled"), when=strftime(_time,"%Y-%m-%d %H:%M:%S")
+| table when event TargetUserName SubjectUserName host | sort - when</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>

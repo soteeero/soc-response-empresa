@@ -1,0 +1,10 @@
+# Histórico
+
+Uma entrada por versão do kit trazida do projeto de homologação, a mais recente no topo.
+
+## 2026-12-09 — Claude — primeira versão do kit
+
+- **Origem:** `kiro-inicio`, commit `51072b6` mais o script `scripts/gerar-kit-empresa.py` (commitado lá logo em seguida).
+- **Conteúdo:** app `soc_response_defender` 1.0.0 (build 7), agente 1.0.0, documento técnico, guia de implantação na empresa (com o Anexo A), roadmap, perguntas para os arquitetos, prompt das detecções de borda e modelos do ES. 52 arquivos.
+- **Testado (no laboratório):** os 12 testes de aceite (8 e 9/12), AppInspect sem reprovações, 10 testes do `build_request`. O script do kit conferiu os links e não achou segredos.
+- **Não testado:** nada ainda na infraestrutura da empresa.

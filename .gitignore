@@ -1,0 +1,43 @@
+# --- segredos (nunca no Git) ---
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*secret*.json
+token*.json
+credentials*.json
+*.bak
+
+# --- gerados / dependências ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+dist/
+build/
+.cache/
+*.log
+
+# --- arquivos grandes (vídeo, imagem de VM, discos) ---
+*.mp4
+*.mkv
+*.mov
+*.iso
+*.vdi
+*.vhd
+*.vhdx
+*.vmdk
+*.ova
+
+# --- sistema / editores ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# --- deste projeto ---
+IDEIAS.md
+.claude/settings.local.json

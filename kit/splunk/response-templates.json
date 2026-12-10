@@ -1,0 +1,185 @@
+{
+  "_sobre": "Response templates (aba Response da investigation, ES 8.8 / Mission Control) do laboratório KIRO. Aplicar com splunk/aplicar_templates.py. Sem Splunk SOAR, as tarefas orientam o analista a rodar a adaptive response KIRO no finding; não disparam a ação sozinhas. API: POST /servicesNS/nobody/missioncontrol/v1/responsetemplates.",
+  "templates": [
+    {
+      "name": "KIRO - Força bruta / conta comprometida",
+      "description": "Resposta a força bruta ou suspeita de conta comprometida no AD kiro.lab: confirmar, conter (desativar a conta pelo agente de resposta), recuperar (trocar a senha e reativar) e encerrar.",
+      "template_status": "published",
+      "phases": [
+        {
+          "name": "1. Triagem",
+          "order": 1,
+          "tasks": [
+            {
+              "name": "Confirmar as falhas de login no AD",
+              "description": "Ver quantas falhas, de qual IP e em que horário (painel KIRO - Eventos do Active Directory ou a busca sugerida). 4771/4768 com status 0x18 = senha errada.",
+              "order": 1,
+              "is_note_required": false,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Falhas por conta e origem", "description": "Senhas erradas (4771/4768 0x18) e falhas de logon (4625)", "spl": "index=kiro_ad (\"<EventID>4771<\" OR \"<EventID>4768<\" OR \"<EventID>4625<\") | rex \"<EventID>(?<ev>\\d+)<\" | rex \"<Data Name='TargetUserName'>(?<conta>[^<]+)<\" | rex \"<Data Name='Status'>(?<status>[^<]+)<\" | rex \"<Data Name='IpAddress'>(?:::ffff:)?(?<ip>[^<]+)<\" | where ev=\"4625\" OR status=\"0x18\" | stats count as falhas min(_time) as primeira max(_time) as ultima by conta ip | convert ctime(primeira) ctime(ultima) | sort - falhas"}
+              ]}
+            },
+            {
+              "name": "Verificar se a origem é conhecida",
+              "description": "O IP ou a estação de origem é do laboratório e esperado? O usuário reconhece as tentativas? Registrar a conclusão na nota.",
+              "order": 2,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Logins com sucesso da conta (TGT)", "description": "4768 com sucesso: de onde a conta costuma entrar", "spl": "index=kiro_ad \"<EventID>4768<\" | rex \"<Data Name='TargetUserName'>(?<conta>[^<]+)<\" | rex \"<Data Name='Status'>(?<status>[^<]+)<\" | rex \"<Data Name='IpAddress'>(?:::ffff:)?(?<ip>[^<]+)<\" | where status=\"0x0\" | stats count latest(_time) as ultimo by conta ip | convert ctime(ultimo)"}
+              ]}
+            }
+          ]
+        },
+        {
+          "name": "2. Contenção",
+          "order": 2,
+          "tasks": [
+            {
+              "name": "Desativar a conta (SOC Response: disable AD user)",
+              "description": "No finding: Run adaptive response actions > SOC Response: disable AD user. Deixar o usuário vazio usa o do finding. Rodar a ação é a aprovação. Conferir as notas 'pedido enviado' e 'resultado do agente'. Nunca roda em admins ou fora da OU KIRO Lab/Usuarios.",
+              "order": 1,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            },
+            {
+              "name": "Confirmar a desativação no AD",
+              "description": "O AD deve registrar 4725 (conta desativada) feito por gmsa-resp-dc$, a identidade do agente.",
+              "order": 2,
+              "is_note_required": false,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Contas ativadas/desativadas pelo agente", "description": "4722 e 4725 com quem fez", "spl": "index=kiro_ad (\"<EventID>4722<\" OR \"<EventID>4725<\") | rex \"<EventID>(?<ev>\\d+)<\" | rex \"<Data Name='TargetUserName'>(?<conta>[^<]+)<\" | rex \"<Data Name='SubjectUserName'>(?<quem>[^<]+)<\" | eval evento=if(ev=\"4722\",\"ativada\",\"desativada\") | table _time evento conta quem | sort - _time"}
+              ]}
+            }
+          ]
+        },
+        {
+          "name": "3. Recuperação",
+          "order": 3,
+          "tasks": [
+            {
+              "name": "Trocar a senha com o usuário",
+              "description": "Fora do Splunk, pelo processo de identidade/helpdesk. Nunca registrar a senha na nota; anotar só que foi trocada e por quem.",
+              "order": 1,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            },
+            {
+              "name": "Reativar a conta (SOC Response: enable AD user)",
+              "description": "No finding: Run adaptive response actions > SOC Response: enable AD user. Conferir o resultado do agente e o 4722 no AD.",
+              "order": 2,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            }
+          ]
+        },
+        {
+          "name": "4. Encerramento",
+          "order": 4,
+          "tasks": [
+            {
+              "name": "Disposição e resumo",
+              "description": "Definir a disposição (verdadeiro ou falso positivo), escrever o resumo na nota e conferir o painel KIRO - Auditoria das ações de resposta.",
+              "order": 1,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Ações de resposta e quem aprovou", "description": "Pedidos e resultados do agente de resposta", "spl": "`approved_response_index` sourcetype=\"approved_response:*\" | stats values(action) as acao values(target) as alvo values(approved_by) as aprovado_por values(status) as estado values(detail) as detalhe by request_id"}
+              ]}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KIRO - Arquivo suspeito / malware",
+      "description": "Resposta a arquivo suspeito no Windows 11 (Defender ou script em Downloads): entender, conter (quarentena pelo agente de resposta), analisar, recuperar (restaurar se for legítimo) e encerrar.",
+      "template_status": "published",
+      "phases": [
+        {
+          "name": "1. Triagem",
+          "order": 1,
+          "tasks": [
+            {
+              "name": "Ver o arquivo e o contexto",
+              "description": "Caminho, máquina, usuário, horário e o que o Defender fez (1116 detectou, 1117 ação). Script em Downloads vem do PowerShell 4104.",
+              "order": 1,
+              "is_note_required": false,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Defender e PowerShell no endpoint", "description": "1116/1117 do Defender e 4104 com caminho em Downloads", "spl": "index=kiro_win (\"<EventID>1116<\" OR \"<EventID>1117<\" OR \"<EventID>4104<\") | rex \"<EventID>(?<ev>\\d+)<\" | rex \"Name='Path'>(?<caminho>[^<]+)<\" | rex \"Name='Detection User'>(?<usuario>[^<]+)<\" | search ev IN (1116,1117) OR caminho=\"*\\\\Downloads\\\\*\" | table _time host ev usuario caminho | sort - _time"}
+              ]}
+            }
+          ]
+        },
+        {
+          "name": "2. Contenção",
+          "order": 2,
+          "tasks": [
+            {
+              "name": "Pôr em quarentena (SOC Response: quarantine file)",
+              "description": "No finding: Run adaptive response actions > SOC Response: quarantine file. Vazio usa arquivo e máquina do finding. O agente pede varredura ao Defender; se ele não detectar, move para C:\\ProgramData\\ApprovedResponse\\Quarantine (reversível). Só arquivos em C:\\Users\\<usuario>\\Downloads.",
+              "order": 1,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            },
+            {
+              "name": "Confirmar o resultado do agente",
+              "description": "Conferir a nota 'resultado do agente' (quem aprovou, conta que executou, SHA-256).",
+              "order": 2,
+              "is_note_required": false,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Quarentenas e restaurações", "description": "Resultados do agente para arquivos", "spl": "`approved_response_index` sourcetype=\"approved_response:*\" | stats values(action) as acao values(target) as arquivo values(approved_by) as aprovado_por values(status) as estado values(detail) as detalhe by request_id | search acao IN (quarentena_arquivo, restaurar_arquivo)"}
+              ]}
+            }
+          ]
+        },
+        {
+          "name": "3. Análise",
+          "order": 3,
+          "tasks": [
+            {
+              "name": "Decidir se é falso positivo",
+              "description": "Com o usuário e o contexto: o arquivo é legítimo? Registrar a decisão e o motivo na nota.",
+              "order": 1,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            }
+          ]
+        },
+        {
+          "name": "4. Recuperação",
+          "order": 4,
+          "tasks": [
+            {
+              "name": "Se for legítimo: restaurar (SOC Response: restore file from quarantine)",
+              "description": "No finding: Run adaptive response actions > SOC Response: restore file from quarantine. O agente confere o SHA-256 e nunca sobrescreve. Arquivos da quarentena do Defender são restaurados pelo Defender.",
+              "order": 1,
+              "is_note_required": false,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            },
+            {
+              "name": "Se for malicioso: manter em quarentena e procurar em outras máquinas",
+              "description": "Procurar o mesmo arquivo ou script em outros endpoints e abrir as ações necessárias.",
+              "order": 2,
+              "is_note_required": false,
+              "suggestions": {"playbooks": [], "actions": [], "searches": [
+                {"name": "Mesmo arquivo em outros endpoints", "description": "Trocar NOME_DO_ARQUIVO pelo nome", "spl": "index=kiro_win \"NOME_DO_ARQUIVO\" | stats count min(_time) as primeira max(_time) as ultima by host | convert ctime(primeira) ctime(ultima)"}
+              ]}
+            }
+          ]
+        },
+        {
+          "name": "5. Encerramento",
+          "order": 5,
+          "tasks": [
+            {
+              "name": "Disposição e resumo",
+              "description": "Definir a disposição, escrever o resumo na nota e conferir o painel KIRO - Auditoria das ações de resposta.",
+              "order": 1,
+              "is_note_required": true,
+              "suggestions": {"playbooks": [], "actions": [], "searches": []}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
